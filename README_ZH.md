@@ -30,6 +30,17 @@
 
 小工具可通过 `工具...` 菜单或 `--<工具ID>` 命令行参数打开（见下文）。
 
+## DSH Connect
+
+本分支基于上游 Release `V2.6.1.0920`（commit `2a05d975d5d2490d868df2ea87e807d858c28ef7`），并在其之上保留 Lite Browser 的 DSH 本机桥接。
+
+应用启动时会在 `127.0.0.1` 上开启随机端口、随机令牌的 TCP 服务，并把端点写入 `$DSH_HOME/lite-browser-bridge.json`（可用 `LB_DSH_BRIDGE_PATH` 指定绝对路径）。`dsh-browser` v0.5.8 的 Lite Browser Host 会发现并连接该端点。
+
+- 仅监听回环地址；连接后的首个 JSON 行完成令牌认证。
+- 支持 `list`、`attach`、`create`、`cdp`、`focus`、`release`、`close`、`subscribe` 及页面生命周期事件。
+- `release` 只解除控制，不关闭窗口；`close` 才会关闭页面。
+- 主界面窗口不暴露给桥接，只有普通网页窗口可被接管。
+
 ## 运行和构建
 
 ```bash

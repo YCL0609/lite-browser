@@ -30,6 +30,17 @@ A browser designed for lightweight network environments. The project is primaril
 
 Tools can be opened from the `Tools...` menu or via the `--<toolID>` command-line argument (see below).
 
+## DSH Connect
+
+This branch is based on upstream release `V2.6.1.0920` (commit `2a05d975d5d2490d868df2ea87e807d858c28ef7`) and keeps Lite Browser's local DSH bridge on top of it.
+
+On startup the app opens a loopback-only TCP service on a random port with a random token, and writes its endpoint to `$DSH_HOME/lite-browser-bridge.json` (`LB_DSH_BRIDGE_PATH` may override it with an absolute path). The Lite Browser Host in `dsh-browser` v0.5.8 discovers and connects to that endpoint.
+
+- Loopback only; the first JSON line authenticates with the token.
+- Supports `list`, `attach`, `create`, `cdp`, `focus`, `release`, `close`, and `subscribe`, plus page lifecycle events.
+- `release` only drops control; it does not close the window. `close` closes the page.
+- The main UI window is not exposed; only regular web page windows can be adopted.
+
 ## Run and Build
 
 ```bash

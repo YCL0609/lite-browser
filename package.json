@@ -1,6 +1,6 @@
 {
   "name": "lite-browser",
-  "version": "2.6.0",
+  "version": "2.6.1",
   "description": "A browser for lightweight web environments",
   "main": "main.js",
   "type": "module",
