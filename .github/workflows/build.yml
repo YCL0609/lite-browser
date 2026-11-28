@@ -1,0 +1,61 @@
+name: Build and Release
+
+on:
+  workflow_dispatch:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build application
+        run: npm run getlibs && npx electron-forge package --platform=linux --arch=x64
+
+      - name: Collect app.asar
+        shell: bash
+        run: |
+          mkdir -p release-assets
+
+          mapfile -t ASAR_FILES < <(
+            find out -type f -name "app.asar" -print
+          )
+
+          if [ "${#ASAR_FILES[@]}" -ne 1 ]; then
+            echo "Expected exactly one app.asar, found ${#ASAR_FILES[@]}."
+            find out -type f -print
+            exit 1
+          fi
+
+          cp "${ASAR_FILES[0]}" release-assets/app.asar
+          ls -lh release-assets/app.asar
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: lite-browser-app-asar
+          path: release-assets/app.asar
+          if-no-files-found: error
+
+      - name: Upload to Release
+        if: github.event_name == 'release'
+        uses: softprops/action-gh-release@v3
+        with:
+          files: release-assets/app.asar
+          fail_on_unmatched_files: true

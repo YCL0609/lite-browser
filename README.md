@@ -4,6 +4,11 @@
 
 ***If the Chinese and English versions differ in meaning, the Chinese version takes precedence.***
 
+> [!NOTE]
+> 1. All the code in this branch has been modified by AI.
+> 2. This branch will never be merged into the main branch.
+> 3. To avoid confusion in releases, all releases from this branch are pre-releases.
+
 A browser designed for lightweight network environments. The project is primarily built with Electron and can run on Windows, Linux, and macOS.
 
 * The application includes several built-in HTML tools to assist with daily tasks;
