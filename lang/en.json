@@ -22,6 +22,12 @@
             "tip": "Data directory is not readable, all changes will be discarded when the application closes!"
         }
     },
+    "popWindow": {
+        "beforeunload": {
+            "title": "Are you sure you want to leave this website?",
+            "message": "Changes you made may not be saved."
+        }
+    },
     "mainWindow": {
         "inputTip": "Search or enter a URL...",
         "bookmark": {
